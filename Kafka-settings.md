@@ -36,6 +36,11 @@
 [OUTPUT]
     Name        kafka
     Match       *
-    Brokers     192.168.1.3:9092
-    Topics      test
+    Brokers     164.70.10.26:9093,164.70.7.127:9093,164.70.3.82:9093
+    Topics      test-elasticsearch-sink
+    rdkafka.ssl.key.location         /certs/private-key.pem
+    rdkafka.ssl.certificate.location /certs/cert-signed.pem
+    rdkafka.ssl.ca.location          /certs/ca-cert.pem
+    rdkafka.ssl.key.password         sslkafka234
+    rdkafka.security.protocol        ssl
 ```
