@@ -1,3 +1,17 @@
+## kafka elasticsearch connector config
+```
+{
+    "connector.class": "io.confluent.connect.elasticsearch.ElasticsearchSinkConnector",
+    "tasks.max": "1",
+    "topics": "test-elasticsearch-sink",
+    "topic.index.map": "test-elasticsearch-sink:<elasticsearch_sink-{now/d}>",
+    "key.ignore": "true",
+    "schema.ignore": "true",
+    "connection.url": "http://elasticsearch.local:9200",
+    "type.name": "kafka-connect",
+    "name": "elasticsearch-sink"
+}
+```
 ## Fluentbit kafka output
 ```
 [OUTPUT]
