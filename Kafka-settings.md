@@ -1,3 +1,28 @@
+## kafka broker config
+```
+        - name: KAFKA_SSL_KEYSTORE_FILENAME
+          value: kafka.broker.keystore.jks
+        - name: KAFKA_SSL_KEYSTORE_CREDENTIALS
+          value: keystore-creds
+        - name: KAFKA_SSL_TRUSTSTORE_FILENAME
+          value: kafka.broker.truststore.jks
+        - name: KAFKA_SSL_TRUSTSTORE_CREDENTIALS
+          value: truststore-creds
+        - name: KAFKA_SSL_KEY_CREDENTIALS
+          value: key-creds
+        - name: KAFKA_SECURITY_INTER_BROKER_PROTOCOL
+          value: PLAINTEXT
+        - name: KAFKA_SSL_ENDPOINT_IDENTIFICATION_ALGORITHM
+          value: ' '
+        - name: KAFKA_SSL_CLIENT_AUTH
+          value: required
+        - name: KAFKA_AUTHORIZER_CLASS_NAME
+          value: kafka.security.auth.SimpleAclAuthorizer
+        - name: KAFKA_LISTENER_SECURITY_PROTOCOL_MAP
+          value: SSL:SSL,PLAINTEXT:PLAINTEXT,EXTERNAL:SSL
+        - name: KAFKA_ALLOW_EVERYONE_IF_NO_ACL_FOUND
+          value: "true"
+```
 ## kafka connect config (deployment yaml)
 ```
       - env:
