@@ -44,7 +44,11 @@
 ```
 ## kafka elasticsearch connector config
 ```
+curl -XPUT -H "Content-type: application/json" http://confluent-cp-kafka-connect:8083/conctors -d @elasticsearch-sink.json
+
 {
+  "name": "elasticsearch-sink",
+  "config": {
     "connector.class": "io.confluent.connect.elasticsearch.ElasticsearchSinkConnector",
     "tasks.max": "1",
     "topics": "test-elasticsearch-sink",
@@ -54,6 +58,7 @@
     "connection.url": "http://elasticsearch.local:9200",
     "type.name": "kafka-connect",
     "name": "elasticsearch-sink"
+  }
 }
 ```
 ## Fluentbit kafka output
