@@ -44,7 +44,7 @@
 ```
 ## kafka elasticsearch connector config
 ```
-curl -XPUT -H "Content-type: application/json" http://confluent-cp-kafka-connect:8083/connectors -d @elasticsearch-sink.json
+curl -XPOST -H "Content-type: application/json" http://confluent-cp-kafka-connect:8083/connectors -d @elasticsearch-sink.json
 
 {
   "name": "elasticsearch-sink",
