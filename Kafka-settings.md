@@ -73,7 +73,7 @@ sed -i "s|CA_CERT_BASE64|$(cat ca-cert | base64 -w 0)|" client-secrets.yaml
 sed -i "s|CERT_SIGNED_BASE64|$(cat cert-signed | base64 -w 0)|" client-secrets.yaml
 sed -i "s|CERT_KEY_BASE64|$(cat cert-key | base64 -w 0)|" client-secrets.yaml
 ```
-## kafka broker config edit
+## kafka broker config (statefulset yaml)
 command:
 ```
       - command:
@@ -81,8 +81,13 @@ command:
         - -exc
         - |
           export KAFKA_BROKER_ID=${POD_NAME##*-} && \
+          export KAFKA_ZOOKEEPER_CONNECT=${CONFLUENT_CP_ZOOKEEPER_SERVICE_HOST}:2181 && \
           export KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://${POD_IP}:9092,SSL://${POD_IP}:9093,EXTERNAL://${HOST_IP}:$((31090 + ${KAFKA_BROKER_ID})) && \
           exec /etc/confluent/docker/run
+```
+spec:
+```
+      hostNetwork: true
 ```
 env:
 ```
@@ -124,12 +129,21 @@ volumes:
 ```
       - name: secrets
         secret:
-          secretName: ssl-config
+          secretName: kafka-broker-secrets
 ```
 ## kafka connect config (deployment yaml)
+command: (add override)
 ```
-      - env:
+      - command:
+        - sh
+        - -exc
+        - |
+          export CONNECT_BOOTSTRAP_SERVERS=${CONFLUENT_CP_KAFKA_SERVICE_HOST}:9092 && \
+          exec /etc/confluent/docker/run
 
+```
+env:
+```
         - name: CONNECT_INTERNAL_KEY_CONVERTER
           value: org.apache.kafka.connect.json.JsonConverter
         - name: CONNECT_INTERNAL_VALUE_CONVERTER
@@ -147,7 +161,7 @@ volumes:
 ```
 ## kafka elasticsearch connector config
 ```
-curl -XPOST -H "Content-type: application/json" http://confluent-cp-kafka-connect:8083/connectors -d @elasticsearch-sink.json
+curl -XPOST -H "Content-type: application/json" http://confluent-cp-kafka-connect.kafka:8083/connectors -d @elasticsearch-sink.json
 
 {
   "name": "elasticsearch-sink",
@@ -169,11 +183,11 @@ curl -XPOST -H "Content-type: application/json" http://confluent-cp-kafka-connec
 [OUTPUT]
     Name        kafka
     Match       *
-    Brokers     164.70.10.26:9093,164.70.7.127:9093,164.70.3.82:9093
+    Brokers     10.10.10.1:9093,10.10.10.2:9093,10.10.10.3:9093
     Topics      test-elasticsearch-sink
     rdkafka.ssl.key.location         /certs/private-key.pem
     rdkafka.ssl.certificate.location /certs/cert-signed.pem
     rdkafka.ssl.ca.location          /certs/ca-cert.pem
-    rdkafka.ssl.key.password         sslkafka234
+    rdkafka.ssl.key.password         kafka1234
     rdkafka.security.protocol        ssl
 ```
