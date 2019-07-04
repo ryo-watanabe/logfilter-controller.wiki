@@ -73,6 +73,11 @@ sed -i "s|CA_CERT_BASE64|$(cat ca-cert | base64 -w 0)|" client-secrets.yaml
 sed -i "s|CERT_SIGNED_BASE64|$(cat cert-signed | base64 -w 0)|" client-secrets.yaml
 sed -i "s|CERT_KEY_BASE64|$(cat cert-key | base64 -w 0)|" client-secrets.yaml
 ```
+create ConfigMap
+```
+$ kubectl apply -f kafka-secrets.yaml
+$ kubectl apply -f client-secrets.yaml
+```
 ## kafka broker config (statefulset yaml)
 command:
 ```
@@ -179,6 +184,18 @@ curl -XPOST -H "Content-type: application/json" http://confluent-cp-kafka-connec
 }
 ```
 ## Fluentbit kafka output
+volumeMounts:
+```
+        - mountPath: /certs
+          name: kafka-secrets
+```
+volumes:
+```
+      - name: kafka-secrets
+        secret:
+          secretName: kafka-client-cert
+```
+config:
 ```
 [OUTPUT]
     Name        kafka
