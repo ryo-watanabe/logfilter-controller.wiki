@@ -173,8 +173,13 @@ curl -XPOST -H "Content-type: application/json" http://confluent-cp-kafka-connec
   "config": {
     "connector.class": "io.confluent.connect.elasticsearch.ElasticsearchSinkConnector",
     "tasks.max": "1",
-    "topics": "test-elasticsearch-sink",
-    "topic.index.map": "test-elasticsearch-sink:<elasticsearch_sink-{now/d}>",
+    "flush.timeout.ms": "30000",
+    "read.timeout.ms": "5000",
+    "topics.regex": "es_.*",
+    "transforms": "TimestampRouter",
+    "transforms.TimestampRouter.type": "org.apache.kafka.connect.transforms.TimestampRouter",
+    "transforms.TimestampRouter.topic.format": "${topic}-${timestamp}",
+    "transforms.TimestampRouter.timestamp.format": "yyyy.MM.dd",
     "key.ignore": "true",
     "schema.ignore": "true",
     "connection.url": "http://elasticsearch.local:9200",
@@ -200,6 +205,7 @@ config:
 [OUTPUT]
     Name        kafka
     Match       *
+    Timestamp_Format iso8601
     Brokers     10.10.10.1:9093,10.10.10.2:9093,10.10.10.3:9093
     Topics      test-elasticsearch-sink
     rdkafka.ssl.key.location         /certs/private-key.pem
