@@ -71,7 +71,7 @@ sed -i "s|PASSWD_BASE64|$(echo -n $PASSWD | base64 -w 0)|g" kafka-secrets.yaml
 cp client-secrets.yaml.template client-secrets.yaml
 sed -i "s|CA_CERT_BASE64|$(cat ca-cert | base64 -w 0)|" client-secrets.yaml
 sed -i "s|CERT_SIGNED_BASE64|$(cat cert-signed | base64 -w 0)|" client-secrets.yaml
-sed -i "s|CERT_KEY_BASE64|$(cat cert-key | base64 -w 0)|" client-secrets.yaml
+sed -i "s|PRIVTE_KEY_BASE64|$(cat cert-key | base64 -w 0)|" client-secrets.yaml
 ```
 create ConfigMap
 ```
